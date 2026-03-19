@@ -551,22 +551,17 @@ var ibsBC87PayloadDefs = map[byte]payloadDef{
 var ibsBC88PayloadDefs = map[byte]payloadDef{
 	0x42: {
 		"iBS09R",
-		[]string{fieldBattery, fieldEvents, fieldReserved2, fieldRange, fieldReserved2, fieldReserved2, fieldReserved2, fieldReserved2, fieldReserved2},
+		[]string{fieldBattery, fieldEvents, fieldReserved2, fieldRange, fieldReserved2, fieldReserved2, fieldReserved2, fieldReserved2, fieldUserData},
 		[]string{evtButton, evtDetect},
-	},
-	0x43: {
-		"iBS09PS",
-		[]string{fieldBattery, fieldEvents, fieldValue, fieldCounter, fieldReserved2, fieldAux1, fieldReserved2, fieldReserved2, fieldReserved2},
-		[]string{evtDetect},
 	},
 	0x44: {
 		"iBS09PIR",
-		[]string{fieldBattery, fieldEvents, fieldReserved2, fieldReserved2, fieldReserved2, fieldReserved2, fieldReserved2, fieldReserved2, fieldReserved2},
+		[]string{fieldBattery, fieldEvents, fieldReserved2, fieldCounter, fieldReserved2, fieldReserved2, fieldReserved2, fieldReserved2, fieldUserData},
 		[]string{evtPIR},
 	},
 	0x45: {
 		"iBS08T",
-		[]string{fieldBattery, fieldEvents, fieldTemperature, fieldHumidity1D, fieldLux, fieldReserved2, fieldReserved2, fieldReserved2, fieldReserved2},
+		[]string{fieldBattery, fieldEvents, fieldTemperature, fieldHumidity1D, fieldLux, fieldReserved2, fieldReserved2, fieldReserved2, fieldUserData},
 		[]string{evtButton},
 	},
 	0x46: {
@@ -576,8 +571,53 @@ var ibsBC88PayloadDefs = map[byte]payloadDef{
 	},
 	0x47: {
 		"iBS09IR",
-		[]string{fieldBattery, fieldEvents, fieldReserved2, fieldCounter, fieldReserved2, fieldValue, fieldReserved2, fieldReserved2},
+		[]string{fieldBattery, fieldEvents, fieldReserved2, fieldCounter, fieldReserved2, fieldReserved2, fieldReserved2, fieldReserved2, fieldUserData},
 		[]string{evtButton, evtIR},
+	},
+	0x49: {
+		"iBS08TP",
+		[]string{fieldBattery, fieldEvents, fieldTemperature, fieldTempExt, fieldReserved2, fieldReserved2, fieldReserved2, fieldReserved2, fieldUserData},
+		[]string{evtButton},
+	},
+	0x4A: {
+		"iBS08AD-NTC",
+		[]string{fieldBattery, fieldEvents, fieldReserved2, fieldTempExt, fieldReserved2, fieldReserved2, fieldReserved2, fieldReserved2, fieldUserData},
+		[]string{evtButton},
+	},
+	0x4B: {
+		"iBS08P",
+		[]string{fieldBattery, fieldEvents, fieldTemperature, fieldTempExt, fieldReserved2, fieldReserved2, fieldReserved2, fieldReserved2, fieldUserData},
+		[]string{evtButton},
+	},
+	0x4D: {
+		"iBS08F",
+		[]string{fieldBattery, fieldEvents, fieldReserved2, fieldCounter, fieldReserved2, fieldReserved2, fieldReserved2, fieldReserved2, fieldUserData},
+		[]string{evtButton, evtDin},
+	},
+	0x4E: {
+		"iBS08Q",
+		[]string{fieldBattery, fieldEvents, fieldReserved2, fieldCounter, fieldReserved2, fieldReserved2, fieldReserved2, fieldReserved2, fieldUserData},
+		[]string{evtButton, evtDin},
+	},
+	0x51: {
+		"iBS08AD-V",
+		[]string{fieldBattery, fieldEvents, fieldReserved2, fieldVoltage, fieldReserved2, fieldReserved2, fieldReserved2, fieldReserved2, fieldUserData},
+		[]string{evtButton},
+	},
+	0x52: {
+		"iBS08AD-D",
+		[]string{fieldBattery, fieldEvents, fieldReserved2, fieldCounter, fieldReserved2, fieldReserved2, fieldReserved2, fieldReserved2, fieldUserData},
+		[]string{evtButton, evtDin},
+	},
+	0x53: {
+		"iBS08AD-A",
+		[]string{fieldBattery, fieldEvents, fieldReserved2, fieldCurrent, fieldReserved2, fieldReserved2, fieldReserved2, fieldReserved2, fieldUserData},
+		[]string{evtButton},
+	},
+	0x54: {
+		"iBS09",
+		[]string{fieldBattery, fieldEvents, fieldReserved2, fieldReserved2, fieldReserved2, fieldReserved2, fieldReserved2, fieldReserved2, fieldUserData},
+		[]string{evtButton},
 	},
 }
 

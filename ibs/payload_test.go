@@ -523,6 +523,7 @@ func TestParse_IBS09R(t *testing.T) {
 				{"BatteryVoltage", float32(3.27)},
 				{"Range", int(116)},
 				{"Detected", false},
+				{"UserData", int(0)},
 			},
 		},
 		{
@@ -532,29 +533,7 @@ func TestParse_IBS09R(t *testing.T) {
 				{"BatteryVoltage", float32(3.27)},
 				{"Range", int(116)},
 				{"Detected", true},
-			},
-		},
-	})
-}
-
-func TestParse_IBS09PS(t *testing.T) {
-	runTestCases(t, []TestCase{
-		{
-			"0201061AFF2C0888BC470120AAAA01000000000000000000000043100000",
-			[]TestCaseField{
-				{"ProductModel", "iBS09PS"},
-				{"BatteryVoltage", float32(3.27)},
-				{"Counter", int(1)},
-				{"Detected", true},
-			},
-		},
-		{
-			"0201061AFF2C0888BC470100AAAA00000000000000000000000043100000",
-			[]TestCaseField{
-				{"ProductModel", "iBS09PS"},
-				{"BatteryVoltage", float32(3.27)},
-				{"Counter", int(0)},
-				{"Detected", false},
+				{"UserData", int(0)},
 			},
 		},
 	})
@@ -569,6 +548,7 @@ func TestParse_IBS09PIR(t *testing.T) {
 				{"BatteryVoltage", float32(3.27)},
 				{"ButtonPressed", nil},
 				{"PIRDetected", true},
+				{"UserData", int(0)},
 			},
 		},
 		{
@@ -578,6 +558,7 @@ func TestParse_IBS09PIR(t *testing.T) {
 				{"BatteryVoltage", float32(2.50)},
 				{"ButtonPressed", nil},
 				{"PIRDetected", false},
+				{"UserData", int(0)},
 			},
 		},
 	})
@@ -594,6 +575,7 @@ func TestParse_IBS08T(t *testing.T) {
 				{"Humidity", float32(41.9)},
 				{"Lux", uint(513)},
 				{"ButtonPressed", true},
+				{"UserData", int(0)},
 			},
 		},
 		{
@@ -605,6 +587,7 @@ func TestParse_IBS08T(t *testing.T) {
 				{"Humidity", float32(1.9)},
 				{"Lux", uint(1977)},
 				{"ButtonPressed", false},
+				{"UserData", int(0)},
 			},
 		},
 		{
@@ -616,6 +599,7 @@ func TestParse_IBS08T(t *testing.T) {
 				{"Humidity", float32(50.1)},
 				{"Lux", uint(33433)},
 				{"ButtonPressed", false},
+				{"UserData", int(0)},
 			},
 		},
 	})
@@ -666,6 +650,7 @@ func TestParse_IBS09IR(t *testing.T) {
 				{"ButtonPressed", false},
 				{"IRDetected", true},
 				{"Counter", 209},
+				{"UserData", int(0)},
 			},
 		},
 		{
@@ -676,6 +661,177 @@ func TestParse_IBS09IR(t *testing.T) {
 				{"ButtonPressed", true},
 				{"IRDetected", false},
 				{"Counter", 208},
+				{"UserData", int(0)},
+			},
+		},
+	})
+}
+
+func TestParse_IBS08TP(t *testing.T) {
+	runTestCases(t, []TestCase{
+		{
+			// battery=3.27V, button, temp=25.00C, tempExt=15.00C
+			"0201061AFF2C0888BC470101C409DC050000000000000000000049000000",
+			[]TestCaseField{
+				{"ProductModel", "iBS08TP"},
+				{"BatteryVoltage", float32(3.27)},
+				{"ButtonPressed", true},
+				{"Temperature", float32(25.00)},
+				{"TemperatureExt", float32(15.00)},
+				{"UserData", int(0)},
+			},
+		},
+		{
+			// battery=3.27V, no button, temp=-5.00C, tempExt=5.00C
+			"0201061AFF2C0888BC4701000CFEF4010000000000000000000049000000",
+			[]TestCaseField{
+				{"ProductModel", "iBS08TP"},
+				{"BatteryVoltage", float32(3.27)},
+				{"ButtonPressed", false},
+				{"Temperature", float32(-5.00)},
+				{"TemperatureExt", float32(5.00)},
+				{"UserData", int(0)},
+			},
+		},
+	})
+}
+
+func TestParse_IBS08P(t *testing.T) {
+	runTestCases(t, []TestCase{
+		{
+			// battery=3.27V, no button, temp=30.00C, tempExt=5.00C
+			"0201061AFF2C0888BC470100B80BF401000000000000000000004B000000",
+			[]TestCaseField{
+				{"ProductModel", "iBS08P"},
+				{"BatteryVoltage", float32(3.27)},
+				{"ButtonPressed", false},
+				{"Temperature", float32(30.00)},
+				{"TemperatureExt", float32(5.00)},
+				{"UserData", int(0)},
+			},
+		},
+	})
+}
+
+func TestParse_IBS08ADNTC(t *testing.T) {
+	runTestCases(t, []TestCase{
+		{
+			// battery=3.27V, no button, tempExt=20.00C
+			"0201061AFF2C0888BC470100AAAAD007000000000000000000004A000000",
+			[]TestCaseField{
+				{"ProductModel", "iBS08AD-NTC"},
+				{"BatteryVoltage", float32(3.27)},
+				{"ButtonPressed", false},
+				{"TemperatureExt", float32(20.00)},
+				{"UserData", int(0)},
+			},
+		},
+	})
+}
+
+func TestParse_IBS08ADV(t *testing.T) {
+	runTestCases(t, []TestCase{
+		{
+			// battery=3.27V, no button, voltage=1234mV
+			"0201061AFF2C0888BC470100AAAAD2040000000000000000000051000000",
+			[]TestCaseField{
+				{"ProductModel", "iBS08AD-V"},
+				{"BatteryVoltage", float32(3.27)},
+				{"ButtonPressed", false},
+				{"Voltage", int(1234)},
+				{"UserData", int(0)},
+			},
+		},
+	})
+}
+
+func TestParse_IBS08ADD(t *testing.T) {
+	runTestCases(t, []TestCase{
+		{
+			// battery=3.27V, button+din, counter=10
+			"0201061AFF2C0888BC470141AAAA0A000000000000000000000052000000",
+			[]TestCaseField{
+				{"ProductModel", "iBS08AD-D"},
+				{"BatteryVoltage", float32(3.27)},
+				{"ButtonPressed", true},
+				{"DinTriggered", true},
+				{"Counter", int(10)},
+				{"UserData", int(0)},
+			},
+		},
+	})
+}
+
+func TestParse_IBS08ADA(t *testing.T) {
+	runTestCases(t, []TestCase{
+		{
+			// battery=3.27V, no button, current=4000uA
+			"0201061AFF2C0888BC470100AAAAA00F0000000000000000000053000000",
+			[]TestCaseField{
+				{"ProductModel", "iBS08AD-A"},
+				{"BatteryVoltage", float32(3.27)},
+				{"ButtonPressed", false},
+				{"Current", uint(4000)},
+				{"UserData", int(0)},
+			},
+		},
+	})
+}
+
+func TestParse_IBS08Q(t *testing.T) {
+	runTestCases(t, []TestCase{
+		{
+			// battery=3.27V, button+din, counter=10
+			"0201061AFF2C0888BC470141AAAA0A00000000000000000000004E000000",
+			[]TestCaseField{
+				{"ProductModel", "iBS08Q"},
+				{"BatteryVoltage", float32(3.27)},
+				{"ButtonPressed", true},
+				{"DinTriggered", true},
+				{"Counter", int(10)},
+				{"UserData", int(0)},
+			},
+		},
+	})
+}
+
+func TestParse_IBS08F(t *testing.T) {
+	runTestCases(t, []TestCase{
+		{
+			// battery=3.27V, button+din, counter=5
+			"0201061AFF2C0888BC470141AAAA0500000000000000000000004D000000",
+			[]TestCaseField{
+				{"ProductModel", "iBS08F"},
+				{"BatteryVoltage", float32(3.27)},
+				{"ButtonPressed", true},
+				{"DinTriggered", true},
+				{"Counter", int(5)},
+				{"UserData", int(0)},
+			},
+		},
+	})
+}
+
+func TestParse_IBS09(t *testing.T) {
+	runTestCases(t, []TestCase{
+		{
+			// battery=3.27V, button pressed
+			"0201061AFF2C0888BC470101000000000000000000000000000054000000",
+			[]TestCaseField{
+				{"ProductModel", "iBS09"},
+				{"BatteryVoltage", float32(3.27)},
+				{"ButtonPressed", true},
+				{"UserData", int(0)},
+			},
+		},
+		{
+			// battery=3.27V, no button
+			"0201061AFF2C0888BC470100000000000000000000000000000054000000",
+			[]TestCaseField{
+				{"ProductModel", "iBS09"},
+				{"BatteryVoltage", float32(3.27)},
+				{"ButtonPressed", false},
+				{"UserData", int(0)},
 			},
 		},
 	})
