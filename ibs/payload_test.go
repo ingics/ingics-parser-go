@@ -154,6 +154,7 @@ func TestParse_IBS01T_New(t *testing.T) {
 	validateFieldFunc(t, got, "BatteryVoltage", float32(3.02))
 	validateFieldFunc(t, got, "Temperature", float32(-13.45))
 	validateFieldFunc(t, got, "Humidity", float32(57))
+	validateFieldFunc(t, got, "UserData", int(0))
 }
 
 func TestParse_IBS02IR(t *testing.T) {
@@ -179,7 +180,15 @@ func TestParse_IBS02PIR_counter(t *testing.T) {
 	got := Parse(payload)
 	validateFieldFunc(t, got, "ProductModel", "iBS02PIR2")
 	validateFieldFunc(t, got, "BatteryVoltage", float32(3.3))
+	validateFieldFunc(t, got, "Counter", nil)
 	validateFieldFunc(t, got, "ButtonPressed", nil)
+	validateFieldFunc(t, got, "PIRDetected", true)
+
+	payload, _ = hex.DecodeString("02010612FF0D0083BC4A0110AAAA0A00000001140000")
+	got = Parse(payload)
+	validateFieldFunc(t, got, "ProductModel", "iBS02PIR2")
+	validateFieldFunc(t, got, "BatteryVoltage", float32(3.3))
+	validateFieldFunc(t, got, "Counter", 10)
 	validateFieldFunc(t, got, "PIRDetected", true)
 }
 
@@ -383,39 +392,46 @@ func TestParse_IBS05G(t *testing.T) {
 	got := Parse(payload)
 	validateFieldFunc(t, got, "ProductModel", "iBS05G")
 	validateFieldFunc(t, got, "BatteryVoltage", float32(2.97))
+	validateFieldFunc(t, got, "Counter", nil)
+	validateFieldFunc(t, got, "ButtonPressed", false)
+	validateFieldFunc(t, got, "Moving", true)
+
+	payload, _ = hex.DecodeString("02010612FF2C0883BC4A0102AAAA05000000330A1000")
+	got = Parse(payload)
+	validateFieldFunc(t, got, "ProductModel", "iBS05G")
+	validateFieldFunc(t, got, "BatteryVoltage", float32(3.3))
+	validateFieldFunc(t, got, "Counter", 5)
 	validateFieldFunc(t, got, "ButtonPressed", false)
 	validateFieldFunc(t, got, "Moving", true)
 }
 
-func TestParse_IBS05G_Flip(t *testing.T) {
+func TestParse_IBS05i(t *testing.T) {
 	runTestCases(t, []TestCase{
 		{
-			"02010612FF2C0883BC3C012002FF000000003A0A1000",
+			"12FF2C0883BC350100AAAAFFFF000035030000",
 			[]TestCaseField{
-				{"ProductModel", "iBS05G-Flip"},
-				{"BatteryVoltage", float32(3.16)},
+				{"ProductModel", "iBS05i"},
+				{"BatteryVoltage", float32(3.09)},
 				{"ButtonPressed", false},
-				{"Flip", true},
 			},
 		},
 		{
-			"02010612FF2C0883BC3A0101F200000000003A0A1000",
+			"12FF2C0883BC350101AAAAFFFF000035030000",
 			[]TestCaseField{
-				{"ProductModel", "iBS05G-Flip"},
-				{"BatteryVoltage", float32(3.14)},
+				{"ProductModel", "iBS05i"},
+				{"BatteryVoltage", float32(3.09)},
 				{"ButtonPressed", true},
-				{"Flip", false},
 			},
 		},
 	})
 }
 
-func TestParse_IBS05CO2(t *testing.T) {
-	payload, _ := hex.DecodeString("02010612FF2C0883BC270100AAAA6804000034010000")
+func TestParse_IBS06i(t *testing.T) {
+	payload, _ := hex.DecodeString("12FF2C0883BC350100AAAAFFFF000036030000")
 	got := Parse(payload)
-	validateFieldFunc(t, got, "ProductModel", "iBS05CO2")
-	validateFieldFunc(t, got, "Temperature", nil)
-	validateFieldFunc(t, got, "CO2", 1128)
+	validateFieldFunc(t, got, "ProductModel", "iBS06i")
+	validateFieldFunc(t, got, "BatteryVoltage", float32(3.09))
+	validateFieldFunc(t, got, "ButtonPressed", nil)
 }
 
 func TestParse_IBS06(t *testing.T) {
@@ -468,7 +484,7 @@ func TestParse_IBS07_NoSensor(t *testing.T) {
 	validateFieldFunc(t, got, "BatteryVoltage", float32(3.07))
 	validateFieldFunc(t, got, "Temperature", nil)
 	validateFieldFunc(t, got, "Humidity", nil)
-	validateFieldFunc(t, got, "Lux", uint(0))
+	validateFieldFunc(t, got, "Lux", nil)
 	validateFieldFunc(t, got, "Accel", AccelReading{-214, 2, 123})
 	validateFieldFunc(t, got, "ButtonPressed", true)
 }
@@ -522,16 +538,20 @@ func TestParse_IBS09R(t *testing.T) {
 				{"ProductModel", "iBS09R"},
 				{"BatteryVoltage", float32(3.27)},
 				{"Range", int(116)},
+				{"Counter", int(0)},
+				{"ButtonPressed", false},
 				{"Detected", false},
 				{"UserData", int(0)},
 			},
 		},
 		{
-			"0201061AFF2C0888BC470120AAAA74000000000000000000000042100000",
+			"0201061AFF2C0888BC470120AAAA74000500000000000000000042100000",
 			[]TestCaseField{
 				{"ProductModel", "iBS09R"},
 				{"BatteryVoltage", float32(3.27)},
 				{"Range", int(116)},
+				{"Counter", int(5)},
+				{"ButtonPressed", false},
 				{"Detected", true},
 				{"UserData", int(0)},
 			},
@@ -546,7 +566,8 @@ func TestParse_IBS09PIR(t *testing.T) {
 			[]TestCaseField{
 				{"ProductModel", "iBS09PIR"},
 				{"BatteryVoltage", float32(3.27)},
-				{"ButtonPressed", nil},
+				{"Counter", nil},
+				{"ButtonPressed", false},
 				{"PIRDetected", true},
 				{"UserData", int(0)},
 			},
@@ -556,8 +577,20 @@ func TestParse_IBS09PIR(t *testing.T) {
 			[]TestCaseField{
 				{"ProductModel", "iBS09PIR"},
 				{"BatteryVoltage", float32(2.50)},
-				{"ButtonPressed", nil},
+				{"Counter", nil},
+				{"ButtonPressed", false},
 				{"PIRDetected", false},
+				{"UserData", int(0)},
+			},
+		},
+		{
+			"0201061AFF2C0888BC470111AAAA07000000000000000000000044100000",
+			[]TestCaseField{
+				{"ProductModel", "iBS09PIR"},
+				{"BatteryVoltage", float32(3.27)},
+				{"Counter", int(7)},
+				{"ButtonPressed", true},
+				{"PIRDetected", true},
 				{"UserData", int(0)},
 			},
 		},
@@ -600,41 +633,6 @@ func TestParse_IBS08T(t *testing.T) {
 				{"Lux", uint(33433)},
 				{"ButtonPressed", false},
 				{"UserData", int(0)},
-			},
-		},
-	})
-}
-
-func TestParse_IBS08IAQ(t *testing.T) {
-	runTestCases(t, []TestCase{
-		{
-			"0201061AFF2C0888BC4901000F091F025A0232004C00DE030A0046040000",
-			[]TestCaseField{
-				{"ProductModel", "iBS08IAQ"},
-				{"BatteryVoltage", float32(3.29)},
-				{"Temperature", float32(23.19)},
-				{"Humidity", float32(54.3)},
-				{"CO2", 602},
-				{"PM2p5", float32(5.0)},
-				{"PM10p0", float32(7.6)},
-				{"VOC", float32(99.0)},
-				{"NOx", float32(1.0)},
-				{"ButtonPressed", false},
-			},
-		},
-		{
-			"0201061AFF2C0888BC4701001A091C02FFFFFFFFFFFF0000FFFF46041000",
-			[]TestCaseField{
-				{"ProductModel", "iBS08IAQ"},
-				{"BatteryVoltage", float32(3.27)},
-				{"Temperature", float32(23.30)},
-				{"Humidity", float32(54.0)},
-				{"CO2", nil},
-				{"PM2p5", nil},
-				{"PM10p0", nil},
-				{"VOC", float32(0)},
-				{"NOx", nil},
-				{"ButtonPressed", false},
 			},
 		},
 	})
@@ -807,6 +805,33 @@ func TestParse_IBS08F(t *testing.T) {
 				{"DinTriggered", true},
 				{"Counter", int(5)},
 				{"UserData", int(0)},
+			},
+		},
+	})
+}
+
+func TestParse_IBS08B(t *testing.T) {
+	runTestCases(t, []TestCase{
+		{
+			"0201061AFF2C0888BC2C01011E09520294270000000000003B9A4F000000",
+			[]TestCaseField{
+				{"ProductModel", "iBS08B"},
+				{"BatteryVoltage", float32(3.00)},
+				{"ButtonPressed", true},
+				{"Temperature", float32(23.34)},
+				{"Humidity", float32(59.4)},
+				{"Pressure", float32(1013.2)},
+				{"UserData", int(0x9A3B)},
+			},
+		},
+		{
+			"0201061AFF2C0888BC2C01001E095202FFFF00000000000034124F000000",
+			[]TestCaseField{
+				{"ProductModel", "iBS08B"},
+				{"BatteryVoltage", float32(3.00)},
+				{"ButtonPressed", false},
+				{"Pressure", nil},
+				{"UserData", int(0x1234)},
 			},
 		},
 	})
