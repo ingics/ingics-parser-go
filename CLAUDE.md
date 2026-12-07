@@ -37,7 +37,7 @@ Parses raw BLE advertisement bytes from iBS series beacons (temperature, humidit
 
 **Parsing pipeline**:
 1. Extract manufacturer-specific data (MSD) from the BLE advertisement packet.
-2. Check vendor code — if INGICS (`0x000D`), match product ID (`BC80`, `BC81`, `BC83`, etc.) and subtype to a `payloadDef` map entry.
+2. Check vendor code — if INGICS (`0x082C`, or `0x000D` / `0x0059` for legacy series), match product ID (`BC80`, `BC81`, `BC83`, etc.) and subtype to a `payloadDef` map entry.
 3. Each `payloadDef` is a list of field handlers (`handleFloatField`, `handleIntField`, `handleAccelsField`, `handleHumidity`, etc.) that read sequential bytes and populate a `msdata map[string]interface{}`.
 4. If not INGICS, try Apple iBeacon format.
 
